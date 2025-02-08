@@ -16,7 +16,7 @@ It is recommended to use elastic stack, graylog or other log management solution
 For better performance while packet capture usage of RamDisk solution is preferred.
 ImDisk is a free ramdisk software for windows.
 
-[ImDisk Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/ImDisk-Agent-Installation)
-[Windows Agent Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/Windows-Agent-Installation)
-[Agent Configuration Guide](https://github.com/AuditSphere/AuditSphere/wiki/Agent-Configuration-Installation)
+* [ImDisk Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/ImDisk-Agent-Installation)
+* [Windows Agent Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/Windows-Agent-Installation)
+* [Agent Configuration Guide](https://github.com/AuditSphere/AuditSphere/wiki/Agent-Configuration-Installation)
 
