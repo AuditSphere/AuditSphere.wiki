@@ -8,7 +8,7 @@
 We require only Kibana and Elasticsearch.
 I will be using Ubuntu 22.04 lts for installation of elasticsearch and kibana.
 
-# Elasticsearch Installation
+# Install Elasticsearch with Debian package
 
 ## Import the Elasticsearch PGP Key
 
@@ -130,3 +130,71 @@ The call returns a response like this:
 }
 ```
 
+# Install Kibana with Debian package
+
+You can install the Kibana Debian package with:
+
+```
+sudo apt-get update && sudo apt-get install kibana
+```
+
+## Configure Kibana
+
+Edit kibana .yml
+
+```
+nano /etc/kibana/kibana.yml
+```
+
+set `server.host` to "0.0.0.0"
+
+![[Pasted image 20250209121810.png]]
+## Start Elasticsearch and generate an enrollment token for Kibana
+
+You can then generate an enrollment token for Kibana with the [`elasticsearch-create-enrollment-token`](https://www.elastic.co/guide/en/elasticsearch/reference/8.17/create-enrollment-token.html) tool:
+
+```
+/usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana
+```
+
+## Run Kibana with `systemd`
+
+To configure Kibana to start automatically when the system starts, run the following commands:
+
+```
+sudo /bin/systemctl daemon-reload
+sudo /bin/systemctl enable kibana.service
+```
+
+Kibana can be started as follows:
+
+```
+sudo systemctl start kibana.service
+```
+
+```
+sudo systemctl status kibana.service
+```
+
+Output:
+![Pasted image 20250209122951](https://github.com/user-attachments/assets/473f5d9d-4f4e-4a8d-8d8d-e0f6b322c308)
+
+Extract url from the service status output. for example
+
+```
+http://<YOUR_IP>:5601/?code=<CODE>
+```
+
+Navigate to Url and enter the enrollment token to securely connect Kibana with Elasticsearch.
+
+After entering enrollment token.
+
+![Pasted image 20250209124109](https://github.com/user-attachments/assets/196e5d59-037f-43bd-9b2f-d89e27c0479f)
+
+Enter Username: elastic
+Password would be:
+
+run the command in shell
+```
+echo $ELASTIC_PASSWORD
+```
