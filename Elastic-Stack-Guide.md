@@ -1,6 +1,6 @@
 # Minimum System Requirements
-* 4 vCPU
-* 8GB Ram
+* 2 vCPU
+* 4GB Ram
 * 64GB SSD
 
 [Official Elastic Stack Installation Guide](https://www.elastic.co/guide/en/elastic-stack/current/installing-elastic-stack.html)
