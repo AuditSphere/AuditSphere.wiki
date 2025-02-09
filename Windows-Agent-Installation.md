@@ -1,5 +1,19 @@
 Install [Wireshark](https://www.wireshark.org/download.html) 
 
+If you have configured elastic stack use following config for auditsphere agent:
+
+```
+{
+    "interface": "<LAN Ethernet Interface>",
+    "url": "http://localhost:8080/",
+    "basic-auth": "",
+    "save_to_file": false,
+    "num_files": 30,
+    "logs_directory": "c:\\Users\\Administrator\\AuditSphere-Agent",
+    "pcap_files": "v:\\file.pcap"
+}
+```
+
 Open Command Prompt (CMD) as Administartor
 
 Create a Directory in `C:/Users/<USERNAME>/`
