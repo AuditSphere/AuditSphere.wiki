@@ -198,3 +198,139 @@ run the command in shell
 ```
 echo $ELASTIC_PASSWORD
 ```
+
+# Configuring Kibana
+
+We will configure kibana to receive logs from our agent.
+
+navigate to 
+```
+http://<IP-Address>:5601/app/fleet/agents
+```
+
+![image](https://github.com/user-attachments/assets/469617a4-2ae7-44f0-be0e-d0388d60d80d)
+
+Click on Add fleet Server.
+
+It is recommended to use a separate host for running fleet server, but we will be using same host.
+
+Set Name to `Fleet-Server-01`
+Set URL to `https://<IP-Address>:8220`
+
+![image](https://github.com/user-attachments/assets/c9621e52-14fc-4224-bbd2-4f8873f55c01)
+
+Select "Linux tar" and copy the command.
+
+![image](https://github.com/user-attachments/assets/77663cff-ffc6-4d8f-99e9-19fe23ee7104)
+
+Run the command in console to configure fleet server.
+
+![image](https://github.com/user-attachments/assets/7f24e37f-ac52-4f1d-8fc6-36ec08523a50)
+
+![image](https://github.com/user-attachments/assets/0e510ef7-bab0-46d5-8752-0927a22b7ae1)
+
+When fleet server is successfully installed. we ill get following prompt. Click `Continue enrolling elastic Agent`
+
+![image](https://github.com/user-attachments/assets/5b2303db-1b53-40d6-84fd-4916773a5616)
+
+![image](https://github.com/user-attachments/assets/562becba-a824-4abb-9ce2-61da35c52665)
+
+![image](https://github.com/user-attachments/assets/c1096632-ff99-4b02-b8b1-ccf617d6a716)
+
+Select windows and copy the command to run in windows PowerShell as Administrator. Add `--insecure` flag when enrolling agents or they will get an error message.
+
+![image](https://github.com/user-attachments/assets/babdb19b-d7e1-41ba-8384-298a9174e85f)
+
+![image](https://github.com/user-attachments/assets/95fa164f-ff75-4b1d-9e31-fc58f74c6981)
+
+Now navigate to:
+
+```
+http://<IP-ADDRESS>:5601/app/dev_tools#/console/shell
+```
+
+click on `Clear this input` in left bottom corner.
+
+Paste the command below and run it.
+
+```json
+POST kbn:/api/fleet/package_policies
+{
+  "policy_ids": [
+    "6b0d82f5-6a89-4e6b-8f75-dbd7a29b6bd8"
+  ],
+  "package": {
+    "name": "http_endpoint",
+    "version": "2.3.0"
+  },
+  "name": "http_endpoint-1",
+  "description": "",
+  "namespace": "",
+  "inputs": {
+    "http_endpoint-http_endpoint": {
+      "enabled": true,
+      "streams": {
+        "http_endpoint.http_endpoint": {
+          "enabled": true,
+          "vars": {
+            "method": "POST",
+            "listen_address": "localhost",
+            "listen_port": 8080,
+            "url": "",
+            "data_stream.dataset": "auditsphere",
+            "pipeline": "",
+            "preserve_original_event": false,
+            "include_headers": [],
+            "ssl": "enabled: false\ncertificate: \"/etc/pki/client/cert.pem\"\nkey: \"/etc/pki/client/cert.key\"\n",
+            "tags": [
+              "forwarded"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+![image](https://github.com/user-attachments/assets/380dbe0a-8bbb-4409-bea5-e9e007991308)
+
+now go to `http://localhost:8080/` on your windows file server
+
+![image](https://github.com/user-attachments/assets/ee075db5-67cb-452e-a594-947cd14b885d)
+
+with this setup done, you can now send logs to elastic.
+
+We will now configure a view where you can see all your logs.
+
+Navigate to
+```
+http://<IP-Address>:5601/app/discover
+```
+
+![image](https://github.com/user-attachments/assets/114e9faf-8500-49f5-8ea4-92159b777b77)
+
+Click on `Data View` and enter `logs-auditsphere-*` then click `Explore 1 matching index`.
+
+![image](https://github.com/user-attachments/assets/f401eb72-3d06-4f34-93ba-f5554b71f4d4)
+
+![image](https://github.com/user-attachments/assets/8a35a405-bbec-448f-baab-061f87ac1a71)
+
+run the following command on command prompt to create a sample log
+
+```shell
+curl -X POST -H "Content-Type: application/json" -d "{\"when\":\"1739016703.567006000\",\"who\":\"TestDomain\\user1\",\"action\":\"Removed\",\"what\":\"folder1\\sub-folder-1\\file.txt\",\"where\":\"fileserver\",\"share_name\":\"\\\\fileserver\\Shared\",\"object_type\":\"File\",\"host\":\"192.168.0.250\",\"status\":\"Success\"}" http://localhost:8080/
+```
+
+type `json.` in Search field names. You will be field names like, json.who, json.what, json.where, json.action. 
+
+![image](https://github.com/user-attachments/assets/b25bba0a-8069-4962-8388-b551c289250e)
+
+Drag the desired field names. Finally save the view.
+
+![image](https://github.com/user-attachments/assets/d854bff0-6df7-4a95-8713-bccaa1a098cc)
+
+![image](https://github.com/user-attachments/assets/b8c66f11-26bf-4b8d-a9e7-29d367e5c6af)
+
+After saving the view. you can open it by searching its title on search bar.
+
+![image](https://github.com/user-attachments/assets/ba93a4f6-51c1-41d0-bb63-5d02ebe1ebdc)
