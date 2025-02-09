@@ -2,7 +2,7 @@ Welcome to the AuditSphere wiki!
 
 This will include the Documentation, Instructions, Research on SMB, and configuration tips. 
 
-Agent Architecture:
+## Agent Architecture
 Currently the agent captures network traffic to analyse SMB protocol related traffic.
 
 Dumpcap is utilised to capture packets in ring buffer mode. Ring Buffer mode cause Dumpcap to run in "multiple files" mode. In "multiple files" mode, Dumpcap will write to several capture files. When the first capture file fills up, Dumpcap will switch writing to the next file and so on.
@@ -16,8 +16,10 @@ It is recommended to use elastic stack, graylog or other log management solution
 For better performance while packet capture usage of RamDisk solution is preferred.
 ImDisk is a free ramdisk software for windows.
 
-* [Elastic Stack Guide](https://github.com/AuditSphere/AuditSphere/wiki/Elastic-Stack-Guide)
-* [ImDisk Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/ImDisk-Agent-Installation)
-* [Windows Agent Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/Windows-Agent-Installation)
-* [Agent Configuration Guide](https://github.com/AuditSphere/AuditSphere/wiki/Agent-Configuration-Guide)
+## Installation Steps
+1. [Elastic Stack Guide](https://github.com/AuditSphere/AuditSphere/wiki/Elastic-Stack-Guide)
+2. [ImDisk Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/ImDisk-Agent-Installation)
+3. [AuditSphere Agent Configuration Guide](https://github.com/AuditSphere/AuditSphere/wiki/Agent-Configuration-Guide)
+4. [Windows Agent Installation Guide](https://github.com/AuditSphere/AuditSphere/wiki/Windows-Agent-Installation)
+
 
